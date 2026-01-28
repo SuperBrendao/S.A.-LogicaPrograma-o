@@ -1,0 +1,852 @@
+Algoritmo "programa(1v)"
+Var
+
+   //PROCEDIMENTOS PRE
+
+procedimento pre_menu()//procedimento pre-menu
+var
+   mais,maiss,confimar:logico
+   a,b:caracter
+inicio
+   repita//repita geral
+      limpatela
+      escreval("[DIGITE] seu nome: ")
+      escreval("")
+      escreva("\ ")
+      leia(nome)//pedir p/ o usuario fornecer seu nome
+      escreval("")
+      limpatela//limpar tela
+
+      escrevaL("[DIGITE] sua idade: ")
+      escreval("")
+      escreva("\ ")
+      leia(idade)//pedir p/ o usuario fornecer sua idade
+      escreval("")
+
+
+      se nao(idade<18) entao//se idade for igual ou mair que 18 entao o usuario
+         //deverar fornecer cnh
+         repita
+            limpatela
+            escreval("[DIGITE] sua o nº da CNH:")
+            escrevaL("OBS!! a CNH possui 9 digitos")
+            escrevaL("")
+            escreva("\ ")
+            leia(ncnh) //pedir p/ o usuario fornecer o nº da CNG
+            escrevaL("")
+            se (ncnh>99999999)e(ncnh<1000000000)entao
+               mais<-verdadeiro
+               limpatela
+            senao
+               limpatela
+               mais<-falso
+               escreva(" Digite <ENTER> p/ voltar a pagina anterior")
+               leia(a)
+               limpatela
+            fimse
+         ate mais=verdadeiro
+         mais<-falso
+
+
+         repita//bbb
+            repita//aa
+               limpatela
+               a<-""
+               escreval("[DIGITE] a categoria da CNH:")
+               escrevaL("[A],[B],[C],[D],[E] e [AB]")
+               escrevaL("")
+               escreva("\ ")
+               leia(a)//pedir p/ o usuario fornecer a categoria da cnh
+               escreva("")
+               cnh<-a+(" ")+ cnh
+
+
+               //verificar se a categoria da cnh e valida
+               se (a="A")ou(a="B")ou(a="C")ou(a="D")ou(a="E")ou(a="AB")ou(a="ab")ou(a="a")ou(a="b")ou(a="c")ou(cnh="d")ou(cnh="e")entao
+                  mais<-verdadeiro//nao fazer o loop
+
+                  se a<>b entao//seab
+                     b<-a
+
+                     se (a="A")ou(a="a")entao//e de moto, se sim
+                        alu_moto<-verdadeiro// dar a opição de alugar
+                        dec_moto<-verdadeiro// dar desconto em pelo menos um
+                     senao
+                        se(a="B")ou(a="b")entao// e carro
+                           alu_car<-verdadeiro//dar a opção de aligar
+                           dec_car<-verdadeiro// dar desconto em pelo nemos um
+                        fimse
+                     fimse
+
+                  senao//seab
+                     limpatela
+                     escrevaL("Você ja possui esta CNH")
+                     escreval("digite <ENTER> p/ continuar")
+                     leia(a)
+                     limpatela
+
+                  fimse//seab
+               senao
+                  limpatela
+                  escreva(" Digite <ENTER> p/ voltar a pagina anterior")
+                  leia(a)
+                  limpatela
+               fimse
+            ate mais=verdadeiro//aa
+            mais<-falso
+            limpatela
+            escreval("Você possui possou outra CNH: [Y/N]")
+            escreval("")
+            escreva("/ ")
+            leia(a)
+            escreval("")
+
+            se(a="y")ou(a="Y")ou(a="N")ou(a="n")entao
+               se(a="y")ou(a="Y")entao
+                  maiss<-falso
+               senao
+                  maiss<-verdadeiro
+               fimse
+            senao
+               erro
+            fimse
+         ate maiss=verdadeiro//bb
+         maiss<-falso
+
+      fimse
+      limpatela
+      escrevaL("-------------------------------------------------")
+      escreval("nome: ",nome)
+      escrevaL("idade: ", idade)
+      se idade>=18 entao
+         escreval("Categoria CNH: ", CNH)
+         escreval("Nº CNH: ", ncnh)
+      fimse
+      escrevaL("-------------------------------------------------")
+      escreval("Estes são seus dados ? [Y/N]")
+      escreval("")
+      escreva("/ ")
+      leia(a)
+      escreval("")
+
+      repita
+         se (a="y")ou(a="Y")ou(a="N")ou(a="n")entao
+            mais<-verdadeiro
+            se(a="y")ou(a="Y")entao
+               confimar<-verdadeiro
+            senao
+
+               //reset valores
+               alu_car<-falso//dar a opção de aligar
+               dec_car<-falso// dar desconto em pelo nemos um
+               alu_moto<-falso//dar a opção de aligar
+               dec_moto<-falso// dar desconto em pelo nemos um
+
+            fimse
+         senao
+            erro
+         fimse
+      ate mais=verdadeiro
+      mais<-falso
+
+   ate confimar=verdadeiro//repita geral
+fimprocedimento//fim do procedimento premenu
+
+
+procedimento atribuir()
+//procedimento p/ conter as inforações
+//pre-determinadas em seus respequitivas 'casas'
+inicio
+   //carro00
+   nickcar[0,0]<-"YARIS"
+   preco[0,0]<-89990
+   cor[0,0]<-"branco"
+   anofavr[0,0]<-"2022/23"
+   kms[0,0]<-"24646"
+   marc[0,0]<-"TOYOTA"
+   //carro01
+   nickcar[0,1]<-"HILUX"
+   preco[0,1]<-269990
+   cor[0,1]<-"Preta"
+   anofavr[0,1]<-"2022/2022"
+   kms[0,1]<-"68.827"
+   marc[0,1]<-"TOYOTA"
+   //carro02
+   nickcar[0,2]<-"KICKS"
+   preco[0,2]<-137990
+   cor[0,2]<-"Cinza"
+   anofavr[0,2]<-"2023/2024"
+   kms[0,2]<-"0"
+   marc[0,2]<-"NISSAN"
+   //carro03
+   nickcar[0,3]<-"320i"
+   preco[0,3]<-219080
+   cor[0,3]<-cor[0,2]
+   anofavr[0,3]<-"2020/2021"
+   kms[0,3]<-"46.894"
+   marc[0,3]<-"BMW"
+   //carro04
+   nickcar[0,4]<-"X6"
+   preco[0,4]<-919900
+   cor[0,4]<-"Azul"
+   anofavr[0,4]<-"2024/2025"
+   kms[0,4]<-"200"
+   marc[0,4]<-"BMW"
+   //moto10
+   nickcar[1,0]<-"NMAX 160 ABS"
+   preco[1,0]<-15900
+   cor[1,0]<-cor[0,4]
+   anofavr[1,0]<-"2022/23"
+   kms[1,0]<-"38.000"
+   marc[1,0]<-"YAMAHA"
+   //moto11
+   nickcar[1,1]<-"CB 600F HORNET"
+   preco[1,1]<-29000
+   cor[1,1]<-cor[0,1]
+   anofavr[1,1]<-"2010/2010"
+   kms[1,1]<-"54.000"
+   marc[1,1]<-"HONDA"
+   //moto12
+   nickcar[1,2]<-"SPORTSTER IRON 883"
+   preco[1,2]<-48200
+   cor[1,2]<-"Marrom"
+   anofavr[1,2]<-"2019/2019"
+   kms[1,2]<-"16.500"
+   marc[1,2]<-"HARLEY-DAVIDSON"
+   //moto13
+   nickcar[1,3]<-"CRF 1100L AFRICA TWIN"
+   preco[1,3]<-92000
+   cor[1,3]<-cor[0,0]
+   anofavr[1,3]<-"2023/2024"
+   kms[1,3] <-"4.000"
+   marc[1,3] <-"HONDA"
+   //moto14
+   nickcar[1,4]<-"R 1250 GS ADVENTURE PREMIUM"
+   preco[1,4]<-124900
+   cor[1,4]<-cor[1,3]
+   anofavr[1,4]<-"2023/2023"
+   kms[1,4] <-"1.900"
+   marc[1,4] <-"BMW"
+fimprocedimento
+
+procedimento sprit_carro(pp:inteiro)
+var
+inicio
+   escolha pp//chamar sprit do veiculo
+   caso 0
+      carro00
+   caso 1
+      carro01
+   caso 2
+      carro02
+   caso 3
+      carro03
+   caso 4
+      carro04
+   fimescolha
+fimprocedimento//fim do sprit_carro
+
+
+procedimento sprit_moto(pp:inteiro)
+var
+inicio
+   escolha pp //chamar sprit do veiculo
+   caso 0
+      moto10
+   caso 1
+      moto11
+   caso 2
+      moto12
+   caso 3
+      moto13
+   caso 4
+      moto14
+   fimescolha
+fimprocedimento//fim do sprit_moto
+
+procedimento carro00()
+inicio
+   escreval("                                             --++mmmmMMMMMMMMMM@@@@@@@@@@MM  ##MMMM##mm++##MM                        ")
+   escreval("                                          ++mmmmmmmmMM@@@@@@@@############  @@MMMM++mm@@++++++::::                   ")
+   escreval("                                        mmMMmmMMMMMM@@##@@@@############  ##mmmmmm++mm@@++mm++++##::                 ")
+   escreval("                                    ++mmmmmmMMMMMM######################  mmmmmmmmmmmm##MMmm++++++++--               ")
+   escreval("                                ..++mmmmmmMMMM@@@@####################  ##mm      mmmm++@@mmmm++@@                   ")
+   escreval("                              @@####################################    ##MM    ::mm##@@              ##@@           ")
+   escreval("                                                                      ########                          ##           ")
+   escreval("                                                                                                  ::                 ")
+   escreval("                                                            mm::                        ::                           ")
+   escreval("                                                  --::##++  ..                                                       ")
+   escreval("              ++@@--@@                ..##@@@@@@@@@@##::++                                            ####           ")
+   escreval("                @@######  --    ########..++++++MM##MM                                              MM####           ")
+   escreval("            --  ########    MM##########                        ..######          ..............    ##++##           ")
+   escreval("            ..  ########################        ::##            ::@@######  ..............--    ....##--##           ")
+   escreval("              ##########################..          mm##        ####mm####............    ..........####MM           ")
+   escreval("              ############################          ..##      ..##MM..####....        ..--::----..####MM##           ")
+   escreval("              ##############################        ..##--....####mm::@@##......----::::--::++########MM##           ")
+   escreval("            mm##############################--......######....####@@@@++##--::  ::++mm@@MMmm++::########             ")
+   escreval("           ##################################..      ##mm....##@@##++mm##mm############################::..          ")
+   escreval("                @@::--      ......--::MM########::----::++++++##MM++@@--######################MM++::--..             ")
+   escreval("                    ##########++MM################################mmMM################MM++::--....                   ")
+   escreval("              ..--::@@########################################################MMmm::::--..                           ")
+   escreval("          --++MM########################################################mm++::--..                                   ")
+   escreval("            ..::++MM@@##########################################@@++::--..                                           ")
+fimprocedimento
+
+
+procedimento carro01()
+inicio
+   escreval("                                                      ..")
+   escreval("                                             ++mmmmMMMMMM@@MMmmmm::--::mm@@MM@@..                              ")
+   escreval("                                         ++mmMM@@@@##############::mmmmMMmmmmmmmm                              ")
+   escreval("                                       mmMM@@@@################mm++mmmmmmMMmmmmMM                              ")
+   escreval("                                   @@MMMM@@####################--MM##MM++MMmm++mm                              ")
+   escreval("                                   mm@@@@@@##################++++######mm@@MMmm--  --....                      ")
+   escreval("                                             ..--::--mm::::--..++                ++    ------..--              ")
+   escreval("                           --------::--::--++::::::::++--..--::          ##..--::++++  ..++mmMMMM              ")
+   escreval("                       --######@@########@@##@@mm++----++..    --::++mmmmMMMMMMMMMMMM--mm@@MM@@mm              ")
+   escreval("                       ::######MM########--@@++MM::::##    ..::++mmMMMM@@@@@@@@@@@@@@::######@@@@              ")
+   escreval("                     --####################..      ..    ::####MMMM@@@@@@@@@@@@@@@@MM++##MM######..            ")
+   escreval("                     @@####################MM----::##--::########MMMMmmmmmm++++++++mmMM@@########              ")
+   escreval("                     ####++mmmmMMMM@@MMMM@@@@++++@@##::mm####@@##@@++::mm@@@@@@####@@########--                ")
+   escreval("                     ########      ####    ::..######++####################@@################--                ")
+   escreval("                     ########      ##@@::    ::::::++@@##################################@@##..                ")
+   escreval("                       ################################################MM..        ######MM::                  ")
+   escreval("                       @@##################################mm##############################--                  ")
+   escreval("                         ##########            ::@@##########MM##################MM::..                        ")
+fimprocedimento
+
+
+procedimento carro02()
+inicio
+   escreval("                                                          ..----------::--")
+   escreval("                                               ++@@##@@@@@@@@##############@@@@######MM                        ")
+   escreval("                                             --mm--  @@@@--mm@@##########MMmmmmmmmmmm++mmMM                     ")
+   escreval("                                        ..--++    ++mmMMmm....@@########      ++@@    ::::::                   ")
+   escreval("                                        ++::--  ..  MM@@  ..####@@######MM++++  --++      ..++--                ")
+   escreval("                                    ##mm++        --mm##..++############::######--mm::    ....--MM              ")
+   escreval("                                    ++++      ..--MMMMMM@@@@####################::MMmm##MMmm@@####++           ")
+   escreval("                                      ............::::::mm@@##################mm::mmMMmmmmmmmm##::##           ")
+   escreval("                            mmmmmmmmmmmmmmmm++MM####################mm++mmMMmmmmmm++MMmm####mmmm@@mm           ")
+   escreval("                          ############################@@@@@@MMmm####mm..++::::::mm##@@######::::::@@           ")
+   escreval("                    ..::########################@@mmmmMM..MMMM########--++..####################mm@@##         ")
+   escreval("                      ++++####MM@@##########  ##MM++  --##@@++::@@MMMM##############################MM         ")
+   escreval("                  ::MM##########::MMMM####++++++##########::..##@@####@@######################@@::++##         ")
+   escreval("                  ++########################..################@@MMMM@@################::..::####MM++##         ")
+   escreval("                  ++######################++####################MM++##mm########mm..MM########@@@@++##         ")
+   escreval("                  ++######..--....  ############################mm################@@##@@@@######--mm--         ")
+   escreval("                  ::############################++MM##########@@####mm++########################++mm           ")
+   escreval("                  ############################++##################MM##--##############      ####MM@@           ")
+   escreval("                    @@@@@@MM++------::mm@@##################mm##..mm##::@@++++++::::--..    ####MMMM           ")
+   escreval("                      ##############          --  --..######mmmm@@##++@@######################@@++             ")
+   escreval("                        ##########    ..::MM@@################@@++++@@########MM++..                           ")
+   escreval("                        ::@@####################################@@##@@::                                       ")
+   escreval("                            ..::++mm@@@@############@@@@MMmmmm--                                    ")
+fimprocedimento
+
+procedimento carro03()
+inicio
+   escrevaL("                                                             ..                  ......                                  ")
+   escrevaL("                                                   ++##mmmmMMMM@@@@@@######mm..######@@MM######mm                        ")
+   escrevaL("                                               ##@@++mm  @@@@@@        ##MM--##      ##MM      ##@@##                    ")
+   escrevaL("                                             ##::++      @@@@MM  @@####  ::############MM          ####mm                ")
+   escrevaL("                                         ##MM++          ####  @@@@@@mm++####mmMM######@@##  ####    ####                ")
+   escrevaL("                                     ++##@@++          ######  ##@@##@@--::--::++MM########################              ")
+   escrevaL("                                                               ..::MM++############@@MMMM++--                            ")
+   escrevaL("                     ..  ........                    ........--......----++++::----....        ..--::--@@mm++++++::      ")
+   escrevaL("               ..  ..              ..      ----....::------------------........++++++++@@##mmmmmmmm++--            ++    ")
+   escrevaL("           ....          ......----..::::----++++++::::----....    --++++mmmmmmmmmmmmmmmmmmmm++++++++++++mmmmmm++mmmm    ")
+   escrevaL("         --    ....--MMMMMM::++++++++++++##mmmm@@++++::++MM++  ++mmmmmmmmmmmmmmmmmmMMMMMMMM@@@@@@@@@@@@@@@@####@@MMMM    ")
+   escrevaL("         @@##++..MMMM  MMmm####..  MM  ::@@mm++@@::--@@######@@mmMMMMMMMM@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@##--####MMMM    ")
+   escrevaL("       ..####################################::..  @@##########@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@++##++##@@@@    ")
+   escrevaL("         ..--####  ########MMmmmmmmmmmmmmmm::..mm@@##############@@@@@@######@@@@@@@@@@@@@@@@@@@@@@@@@@####@@@@##@@@@    ")
+   escrevaL("     ++####@@::++mmMM@@@@MMmm++::::------::++MM@@######@@####@@##@@@@@@@@@@@@@@@@@@@@@@MMMMMMMM@@####@@####@@####@@@@    ")
+   escrevaL("       ####mm++@@@@mm@@########..  --######@@@@@@##  ##mmmm######@@@@@@@@@@@@MMMMMMMMMMMM##################mm++####      ")
+   escrevaL("       ####################################@@@@@@##@@##############@@@@@@@@@@############@@MMmm--..MM@@##++..####        ")
+   escrevaL("       ######################################@@@@####mm::MM##::##########@@MMmm--....::##################MM####          ")
+   escrevaL("     @@MM################################mm############..####mm##@@                                                      ")
+   escrevaL("                                              ")
+   escrevaL("               ############################################++######                                                      ")
+   escrevaL("                     ####  ######  ######  ############@@####                                                            ")
+   escrevaL("                                                   ######                            ")
+fimprocedimento
+
+procedimento carro04()
+inicio
+   escrevaL("                                                    --::##mm##@@##@@##########MM  ##MMMM@@@@MMMMMM..                    ")
+   escrevaL("                                                  ++..@@..  ..####--::::..MM####  --MMMMMMMM##..--MMMM@@--                ")
+   escrevaL("                                                --::MM      ####----@@@@mm##++##  @@MM@@MM@@##@@MM::MMMM++::             ")
+   escrevaL("                                            ::..mm--      ::####  ####@@######  --MM@@MMMM@@####@@@@MMMM##..             ")
+   escrevaL("                                          mm::MM::--::++++##################MM  ##++      @@@@##@@@@mm                   ")
+   escrevaL("                                                  ....--++++MMMM@@########@@    ##mm::----MM++                           ")
+   escrevaL("                                                                              ####@@::                                   ")
+   escrevaL("")
+   escrevaL("")
+   escrevaL("                                                                                                              ##::        ")
+   escrevaL("                ..                                                                                          ##@@@@        ")
+   escrevaL("              @@####--  ......++            --##@@mm--..mm++                                              --MM@@@@        ")
+   escrevaL("              @@######MM########++  ..  MMMM..####mmMMmmMM..                                              ######MM::      ")
+   escrevaL("              @@######++######@@##MMmm  ::##MM######::mm          ######::  ..                            ######@@        ")
+   escrevaL("          ##++..######MM##########++          ..::..          --##########--  ::                        ..##@@##@@        ")
+   escrevaL("          ##::  ..mm::  ########mm                            ########@@##mm                          mm###               ")
+   escrevaL("          --++####++        ....      ++++++++..            ++++@@##++::@@MM                    ..######                  ")
+   escrevaL("            ++####--mm@@@@##mm..    ##############          ######MM####@@MM              ..@@######                      ")
+   escrevaL("            mm####--::..MM########    ############..      ++##########@@MM@@          ####MMmm                            ")
+   escrevaL("          ..MM########@@MM########@@  ..##########MM      ####MM####@@@@####    ####@@MM                                  ")
+   escrevaL("            ##::--##################    mm##########      @@MM##########MM##@@@@mm                                        ")
+   escrevaL("              ######..  ::##########MM    ++########      ##@@####@@####::##                                              ")
+   escrevaL("                                                          ++##@@########mm@@                                              ")
+   escrevaL("                    MM############@@##########MM@@    ..mm@@##MM####@@::##----....                                        ")
+   escrevaL("                    ..--::@@##########MMmmmmMM############++@@@@##@@####::......                                          ")
+   escrevaL("                        ......--++@@##########################MMMM####::..                                                ")
+   escrevaL("                                ..........++MMMM@@##############MM..                                                      ")
+fimprocedimento
+
+
+
+procedimento moto10()
+inicio
+   escreval("                                                MMmm++                                                              ")
+   escreval("                                                MMMMmm::                                                             ")
+   escreval("                                                  MMMMmm..                        mmmm::                             ")
+   escreval("                                                            ..                    MM++--                              ")
+   escreval("                                                                                  ..----::--                          ")
+   escreval("                                                                              ........::::::                          ")
+   escreval("                                                          --::MM::::--  ..    ::    ..--::::--                       ")
+   escreval("                                                  ::::++++@@##MM##MM::::::--  ++    ..--::::::                        ")
+   escreval("                                                  ..  --++##@@##########mm++++++mm  ..----::::::                      ")
+   escreval("                                                                  ::##@@++::::MM++mm  ..--::::::                      ")
+   escreval("                                                                  ..--..      ::@@mm--  ..--::++++                     ")
+   escreval("                    ..--..                                        ++::--....    --@@@@    ..::++++..                   ")
+   escreval("                  mm  ++::--....  --                            --++++::----..    ..@@@@    ..::++++                    ")
+   escreval("                  MM@@mm##mmmm++++++++::--                      ++::++++++::----      @@mm  ..--++++..                  ")
+   escreval("                ..@@####++##MM++++++++::::..                    ::@@::::++++::::::..    @@..  ..::++++                  ")
+   escreval("                --++mm@@######mm++++++::::--..                    mm++++::++mm++::::..    mm++..--::++                  ")
+   escreval("                mmMMmm++--::mm##MM++++++::::--....                mm++::MM::::mmmm++++++++--  --##++++..                ")
+   escreval("                  MMmm  ..  ------##++++++++++++++++++++--        ..mm##++::::--mmMMmm++  ##@@MM----++..                ")
+   escreval("                  @@::++  mm::      ++MM::::::::::::::++++++        @@mmMMmm--++--mm@@MM##++##::####MM--                ")
+   escreval("                  mmMMmm####@@mm..      ##++::::::::::::++++::      mm@@mmMM++--..--mm##MM##mm::@@@@mm--                ")
+   escreval("              ..MM##@@####MM##@@MM::      MM##::::::::--++mmmm::      ##@@mm@@::--..--mm##MM##########++                ")
+   escreval("                  @@######@@##@@##::MM      ..####MM++::++MMMMMM      ####@@####++------MM##mm##MM++mm++                ")
+   escreval("                  ##########@@########::--------++####@@######@@      --####mm@@MMmm::::MM##@@######mm@@                ")
+   escreval("      mm--..    MM########..  mmMM##@@            ..::++MM@@@@@@MM..    ######mm..@@++++##########MM@@##                ")
+   escreval("      ++@@mmMM  ##############@@mmMMMM##..MM++    ..  ..++++++++::mmmmMM########@@..++mm################                ")
+   escreval("      ++@@MMMM@@################MMmmMMmm##MM++::MM------    mm++++mm@@##@@##MMMM##--::@@################                ")
+   escreval("      ####@@mmmm@@##############  mm++++mmmm++MMmm--##@@++--  ..@@##@@++mm##@@########################@@                ")
+   escreval("        ####@@MMmmMM############::++MMMMmm++mmmmmmMMmm##@@@@++::  ::++++mm############@@##MM@@@@####MM                  ")
+   escreval("          ####@@++mm@@##########@@::@@##########mmmmMMmm@@######@@::++++MM####mm@@##########++MM++++mm++                ")
+   escreval("          --####@@++++@@############mm################MMmmMMmm@@mm++++++######mm@@############mmmm++::++mm              ")
+   escreval("            --####@@++++############MMmmMM##################MMMMmmmm++######@@++##############@@MMMMmm::++mm            ")
+   escreval("              --####@@mmMM##########@@++mmMM########################################################@@mm++mmMM          ")
+   escreval("                @@@@##################@@MMmmmmMM##############################################mm############--          ")
+   escreval("                ::##@@@@######MM@@######@@@@MM@@######################@@++mm##################  ##########@@@@          ")
+   escreval("                  ####MMMM##@@@@MM##@@####@@@@@@MM@@################@@++++MM##################@@##::##@@######::        ")
+   escreval("                  ######MMMM..@@@@@@MM@@##MM@@@@@@####MM@@########@@++++++######################@@mm##..########        ")
+   escreval("                    ######mmmm..##########@@##@@MM@@MM@@########MM++++++++########################mm##@@mm######        ")
+   escreval("                    ######################mm####@@MM@@MM++MMMMMM::++++++++########################mm####  ######        ")
+   escreval("                      ##############@@                ..mmMMmmmm++++++++++MM############++########mm++    ######..      ")
+   escreval("                      MM##########MM                          --mm@@MMmm++mm############++@@::####MM..    ######        ")
+   escreval("                          MM####MM                                                ++####mm..----mmmmMM    ######        ")
+   escreval("                                                                                    ######mm++::++MM    ########        ")
+   escreval("                                                                                    ########++::..--    ########        ")
+   escreval("                                                                                      ########++    MM########          ")
+   escreval("                                                                                      ::####################MM          ")
+   escreval("                                                                                        ::##@@##############            ")
+   escreval("                                                                                          ::############--              ")
+   escreval("                                                                                              ..::mm")
+fimprocedimento
+
+
+procedimento moto11()
+inicio
+   escreval("                                                              ##                                      ")
+   escreval("                                                              ####                                    ")
+   escreval("                                                                ..                                    ")
+   escreval("                                                                                                      ")
+   escreval("                                                              ::  MM                                  ")
+   escreval("                                                                ####    ++                            ")
+   escreval("                                                                  ##MM::####                          ")
+   escreval("                ########@@mm                    mmmm  ::::::++####++::######                          ")
+   escreval("            --    ##########MM              ++mmmmmmmm::  ..::++mm@@  ::++MM                          ")
+   escreval("            ########MMMMmm  ..@@MM        mmmmmmmm++--..--  --mm@@MM####MM++                          ")
+   escreval("          ######@@      @@++----@@##@@MMMMMM@@++::::++++--::++MM####MM  mmmmmm                        ")
+   escreval("          ####              MM++..######@@MMMMmmmmmmmm####++@@######mm##mm####                        ")
+   escreval("        ####                  MM######@@##@@@@@@@@MM@@##MMMM##########++                              ")
+   escreval("      MM##                      ########@@@@@@@@##@@####mmMM####++##mm@@##                            ")
+   escreval("        ..      ##########..      ######  ##@@####@@####mmmmMM##  ##    ::::..--                      ")
+   escreval("            ++######mm  ##++++        ##MM  MM@@##mmMM@@mm@@####--##    ##mm@@++++##                  ")
+   escreval("            ######  mm--  ##++..    MM@@    MM##..::##::##MM####++##  @@--++MM::######--              ")
+   escreval("          ######..####mm....MM              @@##    ##++@@    ####  mm####mm++@@  @@####              ")
+   escreval("          ####  mm++::::@@------..++          MM####@@++MM########  ####++######mmMM  ####            ")
+   escreval("        --######MMmm++::----::::    ::mm      @@--######..@@####@@  ####MMMM@@##mm@@######            ")
+   escreval("        ::####  mm++::::++  ::::mm  ####mm..  MM@@MMmm@@mm  ##MM    ####MM..####@@++@@####            ")
+   escreval("          ####  MM::mmMM--  ####MM++####++##mm@@############@@      ######@@@@@@MM@@mm####            ")
+   escreval("          ######  --::  ##..####    mm##::          ##--mm++        ####  ++++++mm--  ##@@            ")
+   escreval("          ..######..    ::######                                    ++####    ::@@  ####@@            ")
+   escreval("            ##MM##############                                        ########..########              ")
+   escreval("              ++############                                            ##############                ")
+fimprocedimento
+
+procedimento moto12()
+inicio
+   escreval("                                              ####@@              ++                                  ")
+   escreval("                                            --####::            ##mm                                  ")
+   escreval("                                                  mm##..    mmmm                                      ")
+   escreval("                                          --::MM######mm  ..########..                                ")
+   escreval("                                                @@  ##@@MM####++  ++                                  ")
+   escreval("                                                  ##MMmm##MM####  ::                                  ")
+   escreval("                                              --@@############MM                                      ")
+   escreval("                                            MM@@MM########@@mmmmMM--                                  ")
+   escreval("                                          MMMM@@@@##########..##....                                  ")
+   escreval("                                        ..####@@##############::  mm                                  ")
+   escreval("                            ----      @@##############################                                ")
+   escreval("                        mm##@@######@@############################::##mm                              ")
+   escreval("                  ##@@##MM##MM##############@@##########@@########++::##                              ")
+   escreval("                ##################################@@@@##############  ####@@mm--                      ")
+   escreval("            ..########MM########--MM####..############..MM##mm##  ############mmMMMM                  ")
+   escreval("                @@####mm########################################  ################@@mm                ")
+   escreval("                ############################################################::########@@              ")
+   escreval("              ::############################--@@##@@..########mm####mm######..  ########@@            ")
+   escreval("              @@######--##++##################@@##mm++@@############++##  MMmmMM++  ######            ")
+   escreval("              ####@@##################################@@######mm####--mm##mm####mm::++####++          ")
+   escreval("              ########@@@@##################::@@##############  ####  --##@@####mm##--######          ")
+   escreval("            ++##############################@@################..####  mm########@@--..####@@          ")
+   escreval("          mm@@@@@@@@@@##@@##@@########################@@####++  ####    --########@@::####@@          ")
+   escreval("                ################@@MM@@@@@@MM################--  ####      ######MM@@MM####@@          ")
+   escreval("                  ####@@######@@@@@@@@@@####@@@@############    ######  ##--##++--::  ####@@          ")
+   escreval("                  ::############      --++--++++..++MM::        ++####@@    ##..##  @@####mm          ")
+   escreval("                      ######::                                    ######--  ::    MM######            ")
+   escreval("                                                                    ########@@++########mm            ")
+   escreval("                                                                      ################@@              ")
+   escreval("                                                                      ..############::                ")
+   escreval("                                                                            ..::--..                  ")
+
+
+fimprocedimento
+
+procedimento moto13()
+inicio
+   ESCREVAL("                                                @@              --                                      ")
+   ESCREVAL("                                                 ####          --mm::")
+   ESCREVAL("                                                               ##  ++.")
+   ESCREVAL("                                                   ######        ##mm--.")
+   ESCREVAL("                                               ::##########  ##  ::::##.")
+   ESCREVAL("                         @@##--                          MMMM####  ####.")
+   ESCREVAL("                           @@####@@++                ++mm####MM##::mm##.")
+   ESCREVAL("                           ######@@######        ##MM##@@    --##@@@@##.")
+   ESCREVAL("                         ######::mm########  ++@@++####  MM  mm####MM##.")
+   ESCREVAL("                       ######  ##MM  ####mmMM@@mm########::##########.")
+   ESCREVAL("                       ####@@@@  @@++mm####mmmmMMmm####mmMM@@########.")
+   ESCREVAL("                       ##  ++  ######MM@@MM@@##########mmMM####mm##  ")
+   ESCREVAL("                                  ######################MM######MM##########                 ")
+   ESCREVAL("                         ####++  @@######mm##@@################mm##############               ")
+   ESCREVAL("                         ####mmmmMM######mm@@mm##++##########::############@@##                ")
+   ESCREVAL("                       @@##++##::##@@##MM############..##@@##mm##########--######              ")
+   ESCREVAL("                       ++####++++########..@@######mmmm@@##############--##  ##@@              ")
+   ESCREVAL("                         ###  +##@@########::####..##  @@mm++####@@++####++::  ##              ")
+   ESCREVAL("                         ####MMmmmm####++####--  mm  MM        ##########MM##  ####            ")
+   ESCREVAL("                           ##########                          ##@@########    ####            ")
+   ESCREVAL("                            +######-                            ####--         ####             ")
+   ESCREVAL("                                                                ####        ####                ")
+   ESCREVAL("                                                               .##@@##@@@@####                  ")
+   ESCREVAL("                                                                  -MM##@@####                   ")
+fimprocedimento
+
+procedimento moto14()
+inicio
+   escreval("                                  ..                                                                ")
+   escreval("                                ....                                                                ")
+   escreval("                              --..        ++                                                        ")
+   escreval("                            ....##        ##                                                        ")
+   escreval("                          ..@@##++      ##..                                                        ")
+   escreval("                          @@mm####      ####                                                        ")
+   escreval("                        mmMM##@@####MM####MM    --                                                  ")
+   escreval("                        MM++########MM######++@@####                                                ")
+   escreval("                        ##@@##@@######################                          MM@@@@    ..--MM    ")
+   escreval("                      ##@@@@##@@##########@@######@@####                  ############..++--        ")
+   escreval("                    MM############@@##########@@MMMMMM####          ..##########  ####@@  ::        ")
+   escreval("                  @@########@@######mm##@@##@@MMMMMM@@########################++MM  ##mm##mm        ")
+   escreval("                @@mm      ####MM++--MM##mm##@@@@@@####@@################@@##mm--##    --            ")
+   escreval("                            --  ++--++####@@@@@@####@@@@##############  ++mm####mm##      ##        ")
+   escreval("                  ##########MM::mm++########@@############@@################  ########mm....        ")
+   escreval("                MM@@##########++::++######################++############@@############    ..        ")
+   escreval("              @@##########@@####++..::::##########MM##################--@@########MM##::@@          ")
+   escreval("            ######    ##  ##########mm####  ######MMMM############mm########@@    ##########        ")
+   escreval("            ####    ::######..######++####--::########mm##############++####  ####::++######        ")
+   escreval("          mm####  mm##  mm--##  ####  ########mm########++mm####mm####MM  ##--##++##########        ")
+   escreval("          ####    ##mm::######  ####  mm########@@######::@@########################  ######        ")
+   escreval("            ####  ####----  ##  ####  mm--++##MMMM####@@##mm@@##--  ############@@##  ######        ")
+   escreval("            ####  mm@@####mm  ::##    ++@@MM    ##::::++@@--##@@++  ####--##MM####..  ####..        ")
+   escreval("            ######    ++    ::####                          ..############mm--    mm@@####          ")
+   escreval("              ########MM##@@@@##                                      ##########++######            ")
+   escreval("                ##########@@##                                          ##############              ")
+fimprocedimento
+
+//FIMPROCEDIMENTOS PRE
+
+
+// PROCEDIMENTO MENU_PRINCIAL
+procedimento MENU_PRINCIPAL()//PROCEDIMENTO MENU PRINCIPAL
+inicio
+   escreval("MENU PRINCUMAL")
+   escreval("....................................................................")
+   escreval("....................................................................")
+   escreval("..p/ acessar a aba dos veiculos, digite (1)                       ..")
+   escreval("..p/ acessar a aba das duvidas, digite (2)                        ..")
+   escreval("..p/ acessar a aba sobre, digite (3)                              ..")
+   escreval("..p/ finalizar, digite (4)                                        ..")
+   escreval("....................................................................")
+   escreval("....................................................................")
+   escreval("")
+   escreva("\ ")
+   leia(OP_MENU)
+   escreval("")
+   limpatela
+fimprocedimento//FIMPROCEDIMENTO MENU PRINCIPAL
+
+procedimento  MENU_SEGUNDARIO()//PROCEDIMENTO MENU SEGUNDARIO
+inicio
+   escreval("VEICULOS")
+   escreval("...................................................................")
+   escreval("...................................................................")
+   escreval("..p/ acessar a aba da consultar, digite (1).                     ..")
+   escreval("..p/ acessar a aba de efetuar comprar digite (2)                 ..")
+   escreval("..p/ acessar a aba de alugueis, digite (3)                       ..")
+   escreval("..p/ retornar ao menu principal, digite (4)                      ..")
+   escreval("...................................................................")
+   escreval("...................................................................")
+   escrevaL("")
+   escreva("\ ")
+   leia(OP_MENU)
+   escreval("")
+   limpatela
+fimprocedimento//FIMPROCEDIMENTO MENU SEGUNDARIO
+
+procedimento erro()//PROCEDIMENTO MESAGEM DE ERRO
+var
+   aa:inteiro
+inicio
+   limpatela
+   escreval("<< Por favor, [digite] apenas o que foi pedido >>")
+   escreval("")
+   escreval("p/ retornar a aba anterior digite << ENTER >>")
+   leia(aa)
+   limpatela
+fimprocedimento//FIMPROCEDIMENTO MESAGEM DE ERRO
+
+procedimento duvidas()
+// inicio do procedimento.
+VAR
+   DUV:inteiro
+inicio
+   // exibe um painel onde informar o canal de contato email e telefone.
+   // Logo após exibe o painel de escolhas onde possui as duvidas mais frequentes.
+
+   escreval(" Para duvidas entre em contato: VENDOCARRO@GMAIL.COM ou pelo tel:(31)9999-7777")
+   repita
+      escreval("------------------------------------------------------------------------------------")
+      escreval(" ESCOLHA ENTRE 1 A 7 ")
+      escreval()
+      escreval("1- QUAL PASSO PARA COMPRAR UM VEICULO NA SUA CONCESSONARIA? ")
+      escreval()
+      ESCREVAL("2- VOCÊS TRABALHAM COM TODAS AS MARCAS E MODELOS DE VEICULOS?")
+      escreval()
+      ESCREVAL("3- POSSO FINANCIAR UM VEICULO?                              ")
+      escreval()
+      ESCREVAL("4- COMO SABER SE OS VEICULOS DISPONVEIS PARA COMPRA E CONFIAVEL?")
+      escreval()
+      ESCREVAL("5- COMO FUNCIONA A GARANTIA DO VEICULO?")
+      escreval()
+      escreval("6- MENOR DE IDADE PODE ALUGAR UM VEICULO EM SEU NOME?")
+      escreval()
+      escreval("p/ retornar ao menu, digite (7)")
+      escreval("------------------------------------------------------------------------------------")
+      escreval("")
+      escreva ("/ ")
+      LEIA(duv)// lê todas as informações do painel
+      escreval("")
+      ESCOLHA DUV()
+         // solicita a escolha.
+      CASO 1
+         ESCREVAL(" O PRIMEIRO PASSO E ENTRAR EM CONTATO CONOSCO PELO E-MAIL OU TELEFONE,")
+         ESCREVAL(" APÓS O CONTATO IREMOS SOLICITAR AS INFORMAÇÕES DE QUAL VEICULO DESEJADO,")
+         ESCREVAL(" SERÁ VERIFICADO TODA SUA DOCUMENTAÇÃO QUE DEVERA SER ENVIADA ")
+         escreval("VIA WHATSAPP DE MANEIRA LEGIVEL.")
+         // caso 1 informa a resposta ao usaurio da duvida correspondente a sua escolha.
+      CASO 2
+         ESCREVAL(" NÃO!! SOMENTE OS VEICULOS QUE ESTÁ NO ESTOQUE NA NOSSA")
+         escreval("CONCESSONARIA, NA ABA VEICULOS.")
+         // caso 2 informa a resposta ao usaurio da duvida correspondente a sua escolha.
+      CASO 3
+         ESCREVAL(" SIM. CLARO, TODOS NOSSO VEICULOS SÃO FINANCIAVEIS, ")
+         ESCREVAL(" APENAS TEM QUE SER VERIFICADO O VALOR DE ENTRADA E A APROVAÇÃO")
+         escreval("DO FINANCIAMENTO CONFORME O CPF DO SOLICITANTE.")
+         // caso 3 informa a resposta ao usaurio da duvida correspondente a sua escolha.
+      CASO 4
+         ESCREVAL(" NOSSO VEICULOS SAO TODOS REVISADOS, EM AMBITO JUDICIAL TODOS NOSSO")
+         escreval("VEICULOS POSSUE DOCUMENTOS, CASO POSSUA UMA SUSPEITA O SR.(SRA.)")
+         ESCREVAL("PODERÁ VERIFICAR TODAS AS INFORMAÇÕES A RESPEITO DO VEICULO.")
+
+         // caso 4 informa a resposta ao usaurio da duvida correspondente a sua escolha.
+      CASO 5
+         ESCREVAL(" VEICULOS USADOS :Conforme estabelece Código de Defesa do Consumidor, mesmo")
+         escreval("sendo usado o veículo possui garantia legal de, 90 dias para problemas")
+         ESCREVAL("aparentes. Esta cobertura deve incluir a parte elétrica, suspensão,")
+         ESCREVAL("seus componentes, e qualquer problema que apareça durante o periodo de garantia.")
+         ESCREVAL()
+         escreval(" VEICULOS NOVOS : Nos somos uma das poucas concessonarias que oferece")
+         escreval("a veiculos novos 5 anos de garantia no seu veiculo novo.")
+         // caso 5 informa a resposta ao usaurio da duvida correspondente a sua escolha.
+      CASO 6
+         ESCREVAL(" NÃO! CONFORME NOSSAS NORMAS SE CASO O SR. OU SRA. NÃO POSSUA CNH E")
+         escreval("IMPOSSIBILITADO DE ALUGAR UM VEICULO, OU SEJA O CLIENTE QUE TENHA IDADE INFERIOR")
+         ESCREVAL(" A 18 ANOS E NÃO POSSUA  CNH ESTA IMPEDIDO DE ALUGAR UM VEICULO.")
+         // caso 6 informa a resposta ao usaurio da duvida correspondente a sua escolha.
+      caso 7
+      outrocaso
+         erro//chamar procedimento
+      fimescolha
+      escrevaL("")
+   ate duv=7
+   limpatela
+   //chama()
+   // apos o fim da escolha o sistema traz as informações do procedimento abaixo.
+fimprocedimento
+
+procedimento sobre() //inicio do procedimento
+var
+   a:caracter
+inicio     //Mensaagem que vai mostrar ao usuario
+   escreval("Sobre a [impresa]")
+   escreval("------------------------------------------------------------------------------------")
+   escreval("Localiza Rent a Car, conhecida apenas como Localiza é uma rede")
+   escreval("brasileira de lojas especializadas em aluguel e venda de carros, atuante nas")
+   escreval("principais cidades e aeroportos do Brasil, México e também em")
+   escreval("diversos países da América Latina, como Argentina, Paraguai, Colômbia, Equador")
+   escreval("e Uruguai.")
+   escreval("------------------------------------------------------------------------------------")
+   escreval("p/ retornar ao menu principal, digite <ENTER>")
+   leia(a)
+   limpatela
+fimprocedimento //fim do primeiro procedimento
+
+
+// FIMPROCEDIMENTO MENU_PRINCIAL
+
+
+
+
+
+
+
+//VARIAVEIS GLOBAIS
+sair, volt, op_menu,sub,idade,ncnh: inteiro
+nome,cnh:caracter
+alu_moto,alu_car,dec_moto,dec_car:logico
+// [0,i] == moto'i'
+// [1,i] == carro'i'
+nickcar: vetor[0..1,0..4] de caracter//nome do veiculo
+taxa: vetor[0..1,0..4] de inteiro//serve p/ indicar o estado do veiculo:
+//{
+//taxa[i,ii] = 0 indica veiculo dispolivel;
+//taxa[i,ii] = 1 indica veiculo alugado;
+//taxa[i,ii] = 2 indica veiculo comprado avista,
+//taxa[i,ii] = 3 indica veiculo comprado com parcelas
+//}
+desc: vetor[0..1,0..4] de inteiro// verdadeiro ou falso p/ desconto fixo
+preco: vetor[0..1,0..4] de real//preço doveiculo
+cor: vetor[0..1,0..4] de caracter//cor do veiculo
+anofavr: vetor[0..1,0..4] de caracter// ano de fabricação do veiculo
+kms : vetor[0..1,0..4] de caracter//kilimetragem do veiculo
+marc: vetor[0..1,0..4] de caracter//marca do veiculo
+//FIM DAS VARIAVEIS GLOBAIS
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Inicio
+
+   atribuir
+
+   pre_menu
+   limpatela
+
+
+   //INICIO DO EFETIVO DO PROGRAMA
+
+   REPITA//repita do sair
+      repita//repita do sub-menu -> menu_principal
+         volt<-0
+
+         repita
+            //MENU PRINCIPAL
+            MENU_PRINCIPAL//CHAMAR PROCEDIMENTO MENU 1°
+            ESCOLHA OP_MENU//ESTE VARIAVEL ESTA LOCALIZADA NO MENU_PRINCIAL
+            CASO 1
+               //iniciar sub-menu
+               sub<-1//possitivo p/ ir ao menu segundaro
+            CASO 2
+               //iniciar procedimento duvudas freq.
+               duvidas
+            CASO 3
+               //iniciar procedimento sobre
+               sobre
+            CASO 4
+               // finalizar programa
+               ESCREVAL("SAIR")
+               sair<-1//positivo p/ sair
+            outrocaso//caso o usuario fazer algo fora do comun
+               erro//chamar este procedimento quanto o usuario digitar algo diferente
+            FIMESCOLHA
+         ate (OP_MENU>0)e(OP_MENU<5)
+         //FIMMENU PRINCIPAL
+
+         //SUB-MENU
+         se SUB<>0 entao//o usuario escolheu a opição '1' no menu 1º?
+            sub<-0//{isso serve p/ evitar a seguinte situação: imagine uma situalção
+            //onte esta linha de codigo nao exista, neste sentido, caso o usuario
+            //tenha entrado no menu 2º e posteriormente retorna-se ao menu 1º e
+            //quisesse finalizar o programa, ele nao iria consegui, pois toda
+            //a vez que ele clicar '4' no menu 1º ele irar cair no menu 2º
+            //}
+            repita//retepir infinitamente ate o usuario escolher '4'
+
+               //SUB-MENU
+               MENU_SEGUNDARIO
+               ESCOLHA OP_MENU
+               caso 1
+                  //chamar procedimento consultar
+                  escreval("consultar")
+               caso 2
+                  //chamar procedimento compra
+                  escreval("comprar")
+               caso 3
+                  //chamar procedimento alugar
+                  escreval("alugar")
+               caso 4
+                  //retornar p/ menu_principal
+                  escreval("voltar p/ 1º")
+                  volt<-1
+               outrocaso//caso o usuario fazer algo fora do comum
+                  erro
+               fimescolha
+            ate OP_menu=4
+         fimse
+
+      ate volt=0//se volt = 1 retorno p/ o menu principal(menu 2º -> menu 1º)
+   ate sair=1//finalizar programa
+   //FIMSUB-MENU
+Fimalgoritmo
